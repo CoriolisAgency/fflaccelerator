@@ -1,6 +1,8 @@
 export type FeatureLine =
   | string
-  | { label: string; items: readonly string[] };
+  | { label: string; items: readonly string[] }
+  /** A line whose first words link out. Renders as <a>link</a>rest. */
+  | { link: string; href: string; rest: string };
 
 export interface FeatureGroup {
   /** Section id on /plan/. One id per group, matching the social plan. */
@@ -140,7 +142,11 @@ export const GROUPS: readonly FeatureGroup[] = [
       "Shopping cart optimization (LiveCart)",
       "Advanced site monitoring (Uptime Robot)",
       "Cloudflare Web Rules (bot mitigation)",
-      "FFL Firewall Included Free ($79/month)",
+      {
+        link: "FFL Firewall",
+        href: "https://www.fflfirewall.com",
+        rest: " Included Free ($79/month)",
+      },
     ],
   },
   {
@@ -241,5 +247,6 @@ export const SWITCH_STEPS = [
 
 export function featureText(line: FeatureLine): string[] {
   if (typeof line === "string") return [line];
+  if ("link" in line) return [line.link + line.rest];
   return [line.label, ...line.items];
 }
