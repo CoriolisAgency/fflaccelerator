@@ -36,6 +36,9 @@ const LINES = [
   "All Other Plugins",
   "Free Email & Chat Support: One Hour Response Time",
   "Concierge Onboarding",
+  "WordPress and plugin updates, plus backups",
+  "Minor site updates as needed",
+  "Up to 2 hours of other tech work a month ($250 value at $125/hour)",
   "API Based POS Integration:",
   "AIM Point of Sale",
   "GunBiz POS",
@@ -48,8 +51,9 @@ const LINES = [
   "Shopping cart optimization (LiveCart)",
   "Advanced site monitoring (Uptime Robot)",
   "Cloudflare Web Rules (bot mitigation)",
+  "FFL Firewall Included Free ($79/month)",
   "On-site email capture optimization",
-  "Automated email campaigns:",
+  "Managed email marketing:",
   "Welcome",
   "Back In Stock",
   "Browse Abandonment",
@@ -57,7 +61,7 @@ const LINES = [
   "Abandoned Cart",
   "Google Analytics Admin",
   "On-site search",
-  "Backed by WP Engine's 99.95% uptime SLA",
+  "Premium hosting, backed by WP Engine's 99.95% uptime SLA",
 ];
 
 const SECTION_IDS = [

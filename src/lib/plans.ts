@@ -108,6 +108,9 @@ export const GROUPS: readonly FeatureGroup[] = [
       },
       "Free Email & Chat Support: One Hour Response Time",
       "Concierge Onboarding",
+      "WordPress and plugin updates, plus backups",
+      "Minor site updates as needed",
+      "Up to 2 hours of other tech work a month ($250 value at $125/hour)",
     ],
   },
   {
@@ -136,6 +139,7 @@ export const GROUPS: readonly FeatureGroup[] = [
       "Shopping cart optimization (LiveCart)",
       "Advanced site monitoring (Uptime Robot)",
       "Cloudflare Web Rules (bot mitigation)",
+      "FFL Firewall Included Free ($79/month)",
     ],
   },
   {
@@ -144,7 +148,7 @@ export const GROUPS: readonly FeatureGroup[] = [
     features: [
       "On-site email capture optimization",
       {
-        label: "Automated email campaigns:",
+        label: "Managed email marketing:",
         items: [
           "Welcome",
           "Back In Stock",
@@ -163,7 +167,7 @@ export const GROUPS: readonly FeatureGroup[] = [
   {
     id: "sla",
     title: "SLA",
-    features: ["Backed by WP Engine's 99.95% uptime SLA"],
+    features: ["Premium hosting, backed by WP Engine's 99.95% uptime SLA"],
   },
 ];
 

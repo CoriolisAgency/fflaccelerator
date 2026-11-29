@@ -30,7 +30,8 @@ export const GSE_EMBED = {
 } as const;
 
 export const CANON_PATHS = {
-  logo: "brand/ffl-accelerator-logo.png",
+  logo: "brand/ffl-accelerator-lockup-on-dark.svg",
+  logoOnLight: "brand/ffl-accelerator-lockup-on-light.svg",
   icon: "brand/ffl-accelerator-icon.png",
   sales: "brand/sales-accelerator.jpg",
 } as const;
