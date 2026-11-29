@@ -25,6 +25,10 @@ function hits(text) {
   return found;
 }
 
+// Paul's ruling (1:46 PM ET via Chief): the POS vendor name "Rapid Gun Systems"
+// is the one allowed use of a flagged word. Only that exact name is removed.
+const EXEMPT_NAMES = /Rapid Gun Systems/g;
+
 function assert(cond, message) {
   if (!cond) {
     console.error(`ad-copy self-test failed: ${message}`);
@@ -35,6 +39,8 @@ function assert(cond, message) {
 assert(hits("Can I sell guns I do not stock?").length > 0, "guns");
 assert(hits("A serialized firearm ships").length >= 2, "serialized firearm");
 assert(hits("Rapid Gun Systems").some((w) => w.toLowerCase() === "gun"), "Rapid Gun");
+assert(hits("Rapid Gun Systems".replace(EXEMPT_NAMES, " ")).length === 0, "POS vendor name is exempt");
+assert(hits("Rapid Gun Systems rifle".replace(EXEMPT_NAMES, " ")).length === 1, "exemption is only the vendor name");
 assert(hits("A rifle on a wood bench").some((w) => w.toLowerCase() === "rifle"), "rifle");
 assert(hits("Cleaning a pistol").some((w) => w.toLowerCase() === "pistol"), "pistol");
 assert(hits("2A retailers").some((w) => w.toLowerCase() === "2a"), "2A");
@@ -114,7 +120,7 @@ for (const file of walk(dist)) {
     if (text == null) continue;
   }
   const found = hits(
-    text.replace(/https?:\/\/\S+/g, " ").replace(/\/[A-Za-z0-9._~/-]+/g, " "),
+    text.replace(EXEMPT_NAMES, " ").replace(/https?:\/\/\S+/g, " ").replace(/\/[A-Za-z0-9._~/-]+/g, " "),
   );
   if (found.length) {
     errors.push(`${rel}: ${[...new Set(found)].join(", ")}`);

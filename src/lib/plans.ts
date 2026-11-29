@@ -121,9 +121,10 @@ export const GROUPS: readonly FeatureGroup[] = [
         label: "API Based POS Integration:",
         items: [
           "AIM Point of Sale",
-          "GunBiz POS",
+          "MicroBiz POS",
+          "Rapid Gun Systems",
           "Trident 1 POS",
-          "and other registers",
+          "Any other POS that works with WooCommerce",
         ],
       },
       "Unlimited API Requests",
@@ -162,7 +163,20 @@ export const GROUPS: readonly FeatureGroup[] = [
   {
     id: "analytics",
     title: "Analytics",
-    features: ["Google Analytics Admin", "On-site search"],
+    features: [
+      "Google Analytics Admin",
+      "On-site search",
+      {
+        label: "Analytics monitoring across:",
+        items: [
+          "Google Analytics",
+          "Google Search Console",
+          "GunSearchEngine.com",
+          "Email & SMS",
+        ],
+      },
+      "GunSearchEngine.com Pro Included Free ($99/month)",
+    ],
   },
   {
     id: "sla",
@@ -189,7 +203,7 @@ export const SETUP = [
       "FFL Checkout License & Configuration",
       "Payment Gateway Installation",
       "Email Capture Implementation",
-      "On-site search setup (free plan)",
+      "GunSearchEngine.com setup (free plan)",
       "DNS Configuration (Launch)",
       "Additional custom pages $125 each",
     ],
