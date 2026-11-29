@@ -41,9 +41,10 @@ const LINES = [
   "Up to 2 hours of other tech work a month ($250 value at $125/hour)",
   "API Based POS Integration:",
   "AIM Point of Sale",
-  "GunBiz POS",
+  "MicroBiz POS",
+  "Rapid Gun Systems",
   "Trident 1 POS",
-  "and other registers",
+  "Any other POS that works with WooCommerce",
   "Unlimited API Requests",
   "Unlimited Webhooks",
   "24×7 uptime monitoring",
@@ -61,6 +62,12 @@ const LINES = [
   "Abandoned Cart",
   "Google Analytics Admin",
   "On-site search",
+  "Analytics monitoring across:",
+  "Google Analytics",
+  "Google Search Console",
+  "GunSearchEngine.com",
+  "Email & SMS",
+  "GunSearchEngine.com Pro Included Free ($99/month)",
   "Premium hosting, backed by WP Engine's 99.95% uptime SLA",
 ];
 
@@ -99,6 +106,16 @@ const FORBIDDEN = [
 // SEO-U23 part 4: uptime is credited only to WP Engine's 99.95% uptime SLA.
 // These are checked on llms.txt and /lp/ too (whitespace-normalized,
 // case-insensitive), since the FORBIDDEN loop below only reads / and /plan/.
+// Paul's ruling (1:46 PM ET via Chief): these exact list items may carry the
+// FORBIDDEN product and vendor names. Only these four rendered items are
+// removed before the FORBIDDEN scan, so any other use of the names still fails.
+const FORBIDDEN_EXEMPT = [
+  "<li>Rapid Gun Systems</li>",
+  "<li>GunSearchEngine.com</li>",
+  "<li>GunSearchEngine.com Pro Included Free ($99/month)</li>",
+  "<li>GunSearchEngine.com setup (free plan)</li>",
+];
+
 const UPTIME_FORBIDDEN = [
   "uptime guarantee",
   "uptime commitment",
@@ -136,8 +153,9 @@ for (const rel of pages) {
   for (const line of LINES) {
     if (!html.includes(line)) errors.push(`${rel} missing: ${line}`);
   }
+  const scanned = FORBIDDEN_EXEMPT.reduce((h, e) => h.split(e).join(""), html);
   for (const line of FORBIDDEN) {
-    if (html.includes(line)) errors.push(`${rel} still has dropped line: ${line}`);
+    if (scanned.includes(line)) errors.push(`${rel} still has dropped line: ${line}`);
   }
 }
 
