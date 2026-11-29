@@ -1,6 +1,7 @@
 ---
 import type { FeatureLine } from "../lib/plans";
 import MarketplaceIntegrations from "./MarketplaceIntegrations.astro";
+import { linkClass } from "../lib/links";
 
 interface Props {
   features: readonly FeatureLine[];
@@ -17,6 +18,10 @@ const { features, marketplaces = "count" } = Astro.props;
     features.map((line) =>
       typeof line === "string" ? (
         <li>{line}</li>
+      ) : "link" in line ? (
+        <li>
+          <a href={line.href} class={linkClass}>{line.link}</a>{line.rest}
+        </li>
       ) : line.label === "Marketplace Integrations:" ? (
         <li>
           <MarketplaceIntegrations mode={marketplaces} />
