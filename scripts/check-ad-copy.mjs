@@ -27,7 +27,14 @@ function hits(text) {
 
 // Paul's ruling (1:46 PM ET via Chief): the POS vendor name "Rapid Gun Systems"
 // is the one allowed use of a flagged word. Only that exact name is removed.
-const EXEMPT_NAMES = /Rapid Gun Systems/g;
+const HERO_ALT =
+  "Illustration of an online gun store run by the Coriolis team on WP Engine, with FFL Filters, FFL Firewall, automated emails, and catalog and POS integration";
+// BRA-33 (Paul 1:52 to 1:54 PM ET via Chief): the hero art's alt text is
+// mandated word for word, so that one exact string is exempt as well.
+const EXEMPT_NAMES = new RegExp(
+  `Rapid Gun Systems|${HERO_ALT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`,
+  "g",
+);
 
 function assert(cond, message) {
   if (!cond) {
@@ -41,6 +48,8 @@ assert(hits("A serialized firearm ships").length >= 2, "serialized firearm");
 assert(hits("Rapid Gun Systems").some((w) => w.toLowerCase() === "gun"), "Rapid Gun");
 assert(hits("Rapid Gun Systems".replace(EXEMPT_NAMES, " ")).length === 0, "POS vendor name is exempt");
 assert(hits("Rapid Gun Systems rifle".replace(EXEMPT_NAMES, " ")).length === 1, "exemption is only the vendor name");
+assert(hits(HERO_ALT.replace(EXEMPT_NAMES, " ")).length === 0, "hero alt is exempt");
+assert(hits((HERO_ALT + " gun").replace(EXEMPT_NAMES, " ")).length === 1, "hero alt exemption is exact");
 assert(hits("A rifle on a wood bench").some((w) => w.toLowerCase() === "rifle"), "rifle");
 assert(hits("Cleaning a pistol").some((w) => w.toLowerCase() === "pistol"), "pistol");
 assert(hits("2A retailers").some((w) => w.toLowerCase() === "2a"), "2A");
