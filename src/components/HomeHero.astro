@@ -20,7 +20,7 @@ const ALT =
   "Illustration of an online gun store run by the Coriolis team, with WP Engine inside the FFL Firewall line, Coriolis expertise, catalog and POS integration, SEO & AI Visibility, Email & SMS, Bots & AI Agents, AmmoSeek, and GunBroker";
 ---
 
-<section class="home-hero" aria-labelledby="home-hero-title">
+<section class="home-hero full-bleed" aria-labelledby="home-hero-title">
   <div class="home-hero__copy">
     <h1 id="home-hero-title" class="home-hero__title">FFL Ecommerce <span class="home-hero__accent">as a Service</span></h1>
     <p class="home-hero__sub">Your online store, run for you. By humans.</p>
@@ -58,6 +58,20 @@ const ALT =
     </picture>
   </figure>
 </section>
+
+<script>
+  // QC-FFLA-FULLWIDTH-HERO: --hero-chrome is everything above the art (header, H1, subhead, CTAs), so the
+  // art's width cap keeps its bottom edge on screen. CSS has a close fallback before this runs.
+  const hero = document.querySelector<HTMLElement>(".home-hero");
+  const art = hero?.querySelector<HTMLElement>(".home-hero__visual");
+  if (hero && art) {
+    const set = () =>
+      hero.style.setProperty("--hero-chrome", `${Math.ceil(art.getBoundingClientRect().top + window.scrollY) + 2}px`);
+    set();
+    window.addEventListener("resize", set);
+    document.fonts?.ready.then(set);
+  }
+</script>
 
 <style>
   .home-hero {
@@ -120,9 +134,20 @@ const ALT =
     outline-color: var(--color-gold);
   }
 
+  /* QC-FFLA-FULLWIDTH-HERO: the art sits in an 80rem container (2rem gutters) and, above 640px, is also
+     capped by screen height: width = (100svh - chrome above the art) x 1200/546, so it fits vertically. */
   .home-hero__visual {
     margin: 24px auto 0;
-    max-width: 1216px;
+    max-width: calc(80rem - 4rem);
+  }
+
+  @media (width > 640px) {
+    .home-hero__visual {
+      max-width: min(
+        calc(80rem - 4rem),
+        max(28rem, calc((100svh - var(--hero-chrome, 300px)) * 1200 / 546))
+      );
+    }
   }
 
   .home-hero__visual img {
