@@ -77,9 +77,11 @@ const ALT =
   .home-hero {
     --hero-navy: #0a0e19;
     --hero-accent: #f49e10;
+    /* QC-FFLA-HERO-BOTTOM-PAD (Paul 7:58 PM ET): room between the art and the bottom of the navy band. */
+    --hero-pad-b: 56px;
     background: var(--hero-navy);
     color: #fff;
-    padding: 28px 2rem 20px;
+    padding: 28px 2rem var(--hero-pad-b);
     text-align: center;
   }
 
@@ -135,7 +137,8 @@ const ALT =
   }
 
   /* QC-FFLA-FULLWIDTH-HERO: the art sits in an 80rem container (2rem gutters) and, above 640px, is also
-     capped by screen height: width = (100svh - chrome above the art) x 1200/546, so it fits vertically. */
+     capped by screen height: width = (100svh - chrome above the art) x 1200/546, so it fits vertically.
+     The band's bottom padding is part of the cap, so art plus padding fit on screen. */
   .home-hero__visual {
     margin: 24px auto 0;
     max-width: calc(80rem - 4rem);
@@ -145,7 +148,7 @@ const ALT =
     .home-hero__visual {
       max-width: min(
         calc(80rem - 4rem),
-        max(28rem, calc((100svh - var(--hero-chrome, 300px)) * 1200 / 546))
+        max(28rem, calc((100svh - var(--hero-chrome, 300px) - var(--hero-pad-b)) * 1200 / 546))
       );
     }
   }
@@ -158,7 +161,8 @@ const ALT =
 
   @media (width <= 640px) {
     .home-hero {
-      padding: 24px 20px 20px;
+      --hero-pad-b: 32px;
+      padding: 24px 20px var(--hero-pad-b);
     }
 
     .home-hero__accent {
