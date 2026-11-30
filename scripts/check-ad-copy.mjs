@@ -28,9 +28,11 @@ function hits(text) {
 // Paul's ruling (1:46 PM ET via Chief): the POS vendor name "Rapid Gun Systems"
 // is the one allowed use of a flagged word. Only that exact name is removed.
 const HERO_ALT =
-  "Illustration of an online gun store run by the Coriolis team on WP Engine, with FFL Filters, FFL Firewall, automated emails, and catalog and POS integration";
+  "Illustration of an online gun store run by the Coriolis team, with WP Engine inside the FFL Firewall line, Coriolis expertise, catalog and POS integration, SEO & AI Visibility, Email & SMS, Bots & AI Agents, AmmoSeek, and GunBroker";
 // BRA-33 (Paul 1:52 to 1:54 PM ET via Chief): the hero art's alt text is
 // mandated word for word, so that one exact string is exempt as well.
+// QC-FFLA-HERO-ALT (Paul 7:41 PM ET via Chief): the alt now matches the tile labels and names AmmoSeek and GunBroker;
+// the exemption stays that one exact string, nothing wider.
 const EXEMPT_NAMES = new RegExp(
   `Rapid Gun Systems|${HERO_ALT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`,
   "g",
