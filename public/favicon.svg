@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512.00 512.00" role="img" aria-label="FFL Accelerator icon"><title>FFL Accelerator icon</title><rect width="512" height="512" rx="112" fill="#0A1220"/><g fill="none" stroke-linecap="round" stroke-width="60">
-<path d="M165.5 362.5 A128 128 0 0 1 165.5 181.5 A128 128 0 0 1 346.5 181.5" stroke="#22D3EE"/>
-<path d="M346.5 181.5 A128 128 0 0 1 346.5 362.5" stroke="#22D3EE" stroke-opacity="0.32"/></g>
-<path d="M281.5 297.5 L339.4 188.6 L230.5 246.5 Z" fill="#F49E10" stroke="#F49E10" stroke-width="10" stroke-linejoin="round"/>
-<circle cx="256" cy="272" r="40" fill="#E4E4E7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512.00 512.00" role="img" aria-label="FFL Accelerator icon"><title>FFL Accelerator icon</title><g transform="translate(0.00 0.00) scale(1.00000)"><rect width="512" height="512" rx="112" fill="#0A1220"/><g fill="none" stroke-linecap="round" stroke-width="60"><path d="M165.5 362.5 A128 128 0 0 1 165.5 181.5 A128 128 0 0 1 346.5 181.5" stroke="#22D3EE"/><path d="M346.5 181.5 A128 128 0 0 1 346.5 362.5" stroke="#22D3EE" stroke-opacity="0.32"/></g><path d="M281.5 297.5 L339.4 188.6 L230.5 246.5 Z" fill="#F49E10" stroke="#F49E10" stroke-width="10" stroke-linejoin="round"/><circle cx="256" cy="272" r="40" fill="#E4E4E7"/></g></svg>
