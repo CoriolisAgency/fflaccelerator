@@ -17,6 +17,8 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  /* QC-FFLA-FULLWIDTH-HERO: full-bleed bands never add a sideways scroll (classic scrollbars). */
+  overflow-x: clip;
 }
 
 body {
@@ -39,6 +41,13 @@ body {
   flex-direction: column;
   background: var(--color-paper);
   box-shadow: 0 0 0 1px var(--color-line);
+}
+
+/* QC-FFLA-FULLWIDTH-HERO (Paul 7:47 PM ET): the header and home hero bands run edge to edge while the
+   frame, and everything below the hero, keeps its 80rem width. Their content stays in an 80rem container,
+   matching coriolisagency.com's max-w-7xl. */
+.full-bleed {
+  margin-inline: calc(50% - 50vw);
 }
 
 a {
