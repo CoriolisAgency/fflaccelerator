@@ -17,7 +17,7 @@ import { PLAN } from "../lib/plans";
         <span class="h-px w-8 bg-gold" aria-hidden="true"></span>
         {PLAN.eyebrow}
       </p>
-      <h2 class="type-display mt-5 text-3xl text-ink sm:text-4xl">
+      <h2 class="type-display home-intro__title mt-5 text-3xl text-ink sm:text-4xl">
         A managed WooCommerce website for FFL dealers, on your domain.
       </h2>
       <p class="mt-5 text-sm font-medium tracking-wide text-muted">{PLAN.badge}</p>
@@ -30,3 +30,10 @@ import { PLAN } from "../lib/plans";
     </div>
   </div>
 </section>
+
+<style>
+  /* QC-H1-LEADING (Paul 7:31 PM ET): open up the lead line; .type-display's 0.98 read crowded. */
+  .home-intro__title {
+    line-height: 1.18;
+  }
+</style>
