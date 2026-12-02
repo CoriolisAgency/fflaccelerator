@@ -145,7 +145,7 @@ export const GROUPS: readonly FeatureGroup[] = [
       {
         link: "FFL Firewall",
         href: "https://www.fflfirewall.com",
-        rest: " Included Free ($79/month)",
+        rest: " Included: the $79/month version, at no added cost",
       },
     ],
   },
