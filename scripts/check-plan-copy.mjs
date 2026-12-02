@@ -52,7 +52,7 @@ const LINES = [
   "Shopping cart optimization (LiveCart)",
   "Advanced site monitoring (Uptime Robot)",
   "Cloudflare Web Rules (bot mitigation)",
-  " Included Free ($79/month)",
+  " Included: the $79/month version, at no added cost",
   "On-site email capture optimization",
   "Managed email marketing:",
   "Welcome",
@@ -154,9 +154,9 @@ for (const rel of pages) {
     if (!html.includes(line)) errors.push(`${rel} missing: ${line}`);
   }
   // Chief 1:50 PM ET: "FFL Firewall" links to fflfirewall.com; exactly one Firewall line.
-  const fw = html.match(/<a [^>]*href="https:\/\/www\.fflfirewall\.com"[^>]*>FFL Firewall<\/a> Included Free \(\$79\/month\)/g) || [];
+  const fw = html.match(/<a [^>]*href="https:\/\/www\.fflfirewall\.com"[^>]*>FFL Firewall<\/a> Included: the \$79\/month version, at no added cost/g) || [];
   if (fw.length !== 1) errors.push(`${rel} expected exactly one linked FFL Firewall line, found ${fw.length}`);
-  if ((html.match(/Included Free \(\$79\/month\)/g) || []).length !== 1) errors.push(`${rel} has more than one Firewall line`);
+  if ((html.match(/Included: the \$79\/month version, at no added cost/g) || []).length !== 1) errors.push(`${rel} has more than one Firewall line`);
   const scanned = FORBIDDEN_EXEMPT.reduce((h, e) => h.split(e).join(""), html);
   for (const line of FORBIDDEN) {
     if (scanned.includes(line)) errors.push(`${rel} still has dropped line: ${line}`);
