@@ -209,7 +209,7 @@ a {
   .site-hdr__menu { flex: none; }
   .site-hdr__menu { margin-left: auto; }
   .site-hdr .site-hdr__in > .site-hdr__cta { display: none; }
-  .site-hdr.is-open .site-hdr__nav .site-hdr__nav-cta { display: inline-flex; align-self: flex-start; margin-top: 8px; padding: 0 18px; }
+  .site-hdr.is-open .site-hdr__nav .site-hdr__nav-cta { display: inline-flex; align-self: flex-start; height: 44px; margin-top: 8px; padding: 0 18px; }
 }
 
 
