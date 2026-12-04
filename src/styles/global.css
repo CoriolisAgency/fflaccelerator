@@ -154,6 +154,10 @@ a {
 .site-hdr.is-open .site-hdr__menu-icon { background: transparent; }
 .site-hdr.is-open .site-hdr__menu-icon::before { top: 0; transform: rotate(45deg); }
 .site-hdr.is-open .site-hdr__menu-icon::after { top: 0; transform: rotate(-45deg); }
+.site-hdr .site-hdr__nav-cta { display: none; }
+.site-hdr__nav .site-hdr__nav-cta,
+.site-hdr__nav .site-hdr__nav-cta:hover,
+.site-hdr__nav .site-hdr__nav-cta:focus-visible { color: var(--color-ink); }
 
 @media (max-width: 760px) {
   .site-hdr__in {
@@ -201,6 +205,11 @@ a {
   }
   .site-hdr.is-open .site-hdr__nav { display: flex; }
   .site-hdr.is-open .site-hdr__nav a { padding: 12px 0; }
+  .site-hdr__logo,
+  .site-hdr__menu { flex: none; }
+  .site-hdr__menu { margin-left: auto; }
+  .site-hdr .site-hdr__in > .site-hdr__cta { display: none; }
+  .site-hdr.is-open .site-hdr__nav .site-hdr__nav-cta { display: inline-flex; align-self: flex-start; margin-top: 8px; padding: 0 18px; }
 }
 
 
