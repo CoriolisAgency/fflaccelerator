@@ -44,61 +44,96 @@ const siteNav = [
 ---
 
 <div class="site-frame">
-<header class="full-bleed sticky top-0 z-40 border-b-2 border-gold bg-field">
-  <div
-    class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:px-8"
-  >
+<header class="site-hdr full-bleed sticky top-0 z-40 bg-field" id="site-hdr">
+  <div class="site-hdr__in">
     {
       adLanding ? (
-        <span class="shrink-0">
+        <span class="site-hdr__logo">
           <img
             src={withBase(CANON.logo)}
             alt="FFL Accelerator"
-            width="203"
-            height="40"
-            class="h-8 w-auto sm:h-10"
+            width="234"
+            height="48"
+            class="site-hdr__lockup"
           />
         </span>
       ) : (
-        <a href={withBase("/")} class="shrink-0" aria-label="FFL Accelerator">
+        <a href={withBase("/")} class="site-hdr__logo" aria-label="FFL Accelerator">
           <img
             src={withBase(CANON.logo)}
             alt=""
-            width="203"
-            height="40"
-            class="h-8 w-auto sm:h-10"
+            width="234"
+            height="48"
+            class="site-hdr__lockup"
           />
         </a>
       )
     }
     {
       !adLanding && (
-        <nav
-          class="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 sm:gap-x-6"
-          aria-label="Main"
-        >
-          {nav.map((item) => (
+        <>
+          <button
+            type="button"
+            class="site-hdr__menu"
+            aria-controls="ffla-nav"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <span class="site-hdr__menu-icon" aria-hidden="true"></span>
+          </button>
+          <nav class="site-hdr__nav" id="ffla-nav" aria-label="Main">
+            {nav.map((item) => (
+              <a
+                href={withBase(item.href)}
+                class:list={[
+                  active(item.href) ? "is-current" : "",
+                ]}
+              >
+                {item.label}
+              </a>
+            ))}
             <a
-              href={withBase(item.href)}
-              class:list={[
-                "text-sm font-medium",
-                active(item.href) ? "text-paper" : "text-fog hover:text-paper",
-              ]}
+              href={withBase(PATHS.contact)}
+              class="site-hdr__cta site-hdr__nav-cta"
             >
-              {item.label}
+              Learn More
             </a>
-          ))}
+          </nav>
           <a
             href={withBase(PATHS.contact)}
-            class="inline-flex min-h-11 items-center bg-gold px-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-paper sm:px-4"
+            class="site-hdr__cta"
           >
             Learn More
           </a>
-        </nav>
+        </>
       )
     }
   </div>
 </header>
+{!adLanding && (
+  <script is:inline>
+    (function () {
+      var h = document.getElementById("site-hdr");
+      var b = h && h.querySelector(".site-hdr__menu");
+      var n = document.getElementById("ffla-nav");
+      if (!h || !b || !n) return;
+      function set(o) {
+        b.setAttribute("aria-expanded", o ? "true" : "false");
+        b.setAttribute("aria-label", o ? "Close menu" : "Open menu");
+        h.classList.toggle("is-open", o);
+      }
+      b.addEventListener("click", function () {
+        set(b.getAttribute("aria-expanded") !== "true");
+      });
+      n.addEventListener("click", function (e) {
+        if (e.target.closest("a")) set(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") set(false);
+      });
+    })();
+  </script>
+)}
 
 <main class="flex-1">
   <slot />
