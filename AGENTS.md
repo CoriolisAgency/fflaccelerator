@@ -28,7 +28,7 @@ Coriolis builds and runs a dealer-owned stack:
 - A product feed into **GunSearchEngine.com** for consumer search and FFL Analytics.
 - **Managed services**: Coriolis people install, run and support it.
 
-The dealer keeps the register they already run (GunBiz, AIM, Trident 1, Rapid Gun Systems) and their bound book.
+The dealer keeps the register they already run (MicroBiz, AIM, Trident 1, Rapid Gun Systems) and their bound book.
 
 Rules for this public repo:
 - Describe only those layers. Don't add unreleased products, codenames or internal plans here; ask Paul before naming anything not already on the live site.
