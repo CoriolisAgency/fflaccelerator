@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import SiteChrome from "../components/SiteChrome.astro";
 import UtmCapture from "@coriolis/lead-form/UtmCapture.astro";
-import { SITE, SITE_ORIGIN, CANON_PATHS, DEFAULT_OG_IMAGE, GSE_EMBED } from "../lib/site";
+import { SITE, SITE_ORIGIN, CANON_PATHS, DEFAULT_OG_IMAGE } from "../lib/site";
 import { withBase } from "../lib/base";
 import { FFLA_POPUP_CONFIG, FFLA_POPUPS_ENABLED } from "../lib/popup-config";
 import type { FaqItem } from "../lib/faq";
@@ -50,6 +50,9 @@ const {
 // own standalone Google tag. No Ads config here: Ads gets leads via GA4 import.
 const gaId = "GT-TNSG4PSJ";
 const gtagLoaderId = "GT-TNSG4PSJ";
+// Paul 2026-12-21 7:31 AM ET via Chief: Meta Pixel ID 633511809014987
+// (Dataset name: Coriolis Meta Pixel). Browser pixel only; no CAPI yet.
+const pixelId = "633511809014987";
 
 const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
 const pagePath = path === "/" ? "/" : withBase(path);
@@ -194,16 +197,78 @@ const showPopup = FFLA_POPUPS_ENABLED && emailCapture;
         </>
       ) : null
     }
-    <script
-      src={GSE_EMBED.src}
-      data-site-key={GSE_EMBED.siteKey}
-      data-mode={GSE_EMBED.mode}
-      async
-      is:inline
-    />
+    {
+      pixelId ? (
+        <>
+          <script is:inline define:vars={{ pixelId }}>
+            !(function (f, b, e, v, n, t, s) {
+              if (f.fbq) return;
+              n = f.fbq = function () {
+                n.callMethod
+                  ? n.callMethod.apply(n, arguments)
+                  : n.queue.push(arguments);
+              };
+              if (!f._fbq) f._fbq = n;
+              n.push = n;
+              n.loaded = !0;
+              n.version = "2.0";
+              n.queue = [];
+              t = b.createElement(e);
+              t.async = !0;
+              t.src = v;
+              s = b.getElementsByTagName(e)[0];
+              s.parentNode.insertBefore(t, s);
+            })(
+              window,
+              document,
+              "script",
+              "https://connect.facebook.net/en_US/fbevents.js",
+            );
+            window.fbq("init", pixelId);
+            window.fbq("track", "PageView");
+          </script>
+          <noscript>
+            <img
+              height="1"
+              width="1"
+              style="display:none"
+              src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
+              alt=""
+            />
+          </noscript>
+        </>
+      ) : null
+    }
     <script is:inline>
       (function () {
         var sent = false;
+        var leadEventId = "";
+        function newEventId() {
+          try {
+            if (window.crypto && typeof window.crypto.randomUUID === "function") {
+              return window.crypto.randomUUID();
+            }
+          } catch (err) {}
+          return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+            var r = (Math.random() * 16) | 0;
+            var v = c === "x" ? r : (r & 0x3) | 0x8;
+            return v.toString(16);
+          });
+        }
+        function attachEventId(input, init) {
+          var eventId = newEventId();
+          leadEventId = eventId;
+          try {
+            if (init && typeof init.body === "string") {
+              var parsed = JSON.parse(init.body);
+              if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+                parsed.event_id = eventId;
+                init = Object.assign({}, init, { body: JSON.stringify(parsed) });
+              }
+            }
+          } catch (err) {}
+          return { input: input, init: init, eventId: eventId };
+        }
         function fireLead() {
           if (sent) return;
           sent = true;
@@ -212,6 +277,10 @@ const showPopup = FFLA_POPUPS_ENABLED && emailCapture;
               method: "contact_form",
               transport_type: "beacon",
             });
+          }
+          if (typeof window.fbq === "function") {
+            var eventId = leadEventId || newEventId();
+            window.fbq("track", "Lead", {}, { eventID: eventId });
           }
         }
         function isLeadUrl(input) {
@@ -228,8 +297,14 @@ const showPopup = FFLA_POPUPS_ENABLED && emailCapture;
         if (typeof window.fetch === "function") {
           var origFetch = window.fetch;
           window.fetch = function (input, init) {
-            return origFetch.apply(this, arguments).then(function (res) {
-              if (isLeadUrl(input)) {
+            var leadCall = isLeadUrl(input);
+            if (leadCall) {
+              var attached = attachEventId(input, init);
+              input = attached.input;
+              init = attached.init;
+            }
+            return origFetch.call(this, input, init).then(function (res) {
+              if (leadCall) {
                 res
                   .clone()
                   .json()

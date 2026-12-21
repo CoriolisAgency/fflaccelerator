@@ -16,7 +16,7 @@ import { withBase } from "../lib/base";
     <h1 class="type-display mt-3 text-5xl">Privacy</h1>
     <div class="mt-8 space-y-5 text-lg leading-relaxed">
       <p>
-        Coriolis, LLC. {SITE.locality}, {SITE.region}. Phone
+        Coriolis, LLC. {SITE.locality}, {SITE.region}. Phone{" "}
         <a class={linkClass} href={SITE.phoneHref}>{SITE.phone}</a>.
       </p>
       <p>
@@ -53,18 +53,26 @@ import { withBase } from "../lib/base";
         send the contact form.
       </p>
       <p>
-        Pages load a GunSearchEngine.com observe script. That records how the
-        site is used for dealer analytics. There is no chat widget. It is not
-        required to send the contact form.
+        <strong>Meta Ads, Pixel, and Instant Forms.</strong> When you arrive from
+        a Meta (Facebook or Instagram) ad, we may capture the Meta click ID
+        (<code>fbclid</code>) and browser identifiers (<code>_fbc</code>,{" "}
+        <code>_fbp</code>) via the Meta Pixel and first-party storage. Pages
+        with the Meta Pixel enabled send
+        page-view and lead-submission events to Meta to measure ad performance
+        and build retargeting audiences. If you submit a Meta Instant Form on
+        Facebook or Instagram, Meta passes the information you enter to
+        Coriolis, LLC so we can follow up about your store. You can limit Meta
+        ad tracking in your Meta Ad Preferences or by blocking third-party
+        scripts and clearing site data in your browser.
       </p>
       <p>
         Form and popup submissions go to Coriolis, LLC's internal systems so we
         can reply. We do not sell your data.
       </p>
       <p>
-        To ask for deletion, call
+        To ask for deletion, call{" "}
         <a class={linkClass} href={SITE.phoneHref}>{SITE.phone}</a>
-        or use the
+        {" "}or use the{" "}
         <a class={linkClass} href={withBase(PATHS.contact)}>contact form</a>.
       </p>
     </div>
