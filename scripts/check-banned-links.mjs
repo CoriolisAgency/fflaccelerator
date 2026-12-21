@@ -43,33 +43,24 @@ const MARKET_HOSTS = [
  */
 const ALLOWED = [];
 
-/** One allowed GSE URL: observe embed script src. Never an href. */
+/** GSE observe embed is banned. Product copy may still name GunSearchEngine.com. */
 const GSE_EMBED_SRC = "https://www.gunsearchengine.com/embed.js";
 const GSE_EMBED_KEY = "pk_live_87fae3f0e1b11b555706fd4216fe44fa";
-const GSE_EMBED_MODE = "observe";
-
-function stripAllowedGseEmbed(content) {
-  return content.split(`src="${GSE_EMBED_SRC}"`).join('src=""');
-}
 
 function isRedirectStub(content) {
   const title = /<title>([\s\S]*?)<\/title>/i.exec(content)?.[1] ?? "";
   return title.trim().startsWith("Redirecting");
 }
 
-function missingGseEmbed(name, content) {
+function bannedGseEmbed(name, content) {
   if (!/\.html$/i.test(name.replace(/\\/g, "/"))) return [];
   if (isRedirectStub(content)) return [];
   const hits = [];
-  const srcCount = content.split(`src="${GSE_EMBED_SRC}"`).length - 1;
-  if (srcCount !== 1) {
-    hits.push(`${name}: expected exactly 1 GSE embed src, found ${srcCount}`);
+  if (/gunsearchengine\.com\/embed\.js/i.test(content)) {
+    hits.push(`${name}: gunsearchengine.com/embed.js is banned`);
   }
-  if (!content.includes(`data-site-key="${GSE_EMBED_KEY}"`)) {
-    hits.push(`${name}: missing GSE embed data-site-key`);
-  }
-  if (!content.includes(`data-mode="${GSE_EMBED_MODE}"`)) {
-    hits.push(`${name}: missing GSE embed data-mode=observe`);
+  if (content.includes(GSE_EMBED_KEY)) {
+    hits.push(`${name}: GSE embed site key is banned`);
   }
   return hits;
 }
@@ -107,7 +98,6 @@ function attrValues(content) {
 
 export function scanText(name, content) {
   const hits = [];
-  content = stripAllowedGseEmbed(content);
   for (const host of APEX) {
     const re = new RegExp(host.replace(/\./g, "\\."), "gi");
     let match;
@@ -183,11 +173,11 @@ function selfTest() {
     `<a href="https://${gsa}">x</a>`,
     `https://www.${gse}/betsy-live`,
     `/x https://www.${agency}/ecommerce 301`,
+    `<script src="${GSE_EMBED_SRC}" data-site-key="${GSE_EMBED_KEY}" data-mode="observe" async></script>`,
   ];
   const mustPass = [
     "GunSearchEngine.com Pro is included.",
     "analytics (Google Analytics, Google Search Console, GunSearchEngine.com, and email/SMS).",
-    `<script src="${GSE_EMBED_SRC}" data-site-key="${GSE_EMBED_KEY}" data-mode="${GSE_EMBED_MODE}" async></script>`,
     "Coriolis, LLC. Greenville, SC.",
     '<a href="/contact/">Start FFL Accelerator</a>',
     "(279) 258-6771",
@@ -220,22 +210,27 @@ function selfTest() {
     { name: "dist/index.html", text: `<p>${proof}</p> support@${agency}`, pass: false },
     {
       name: "dist/index.html",
-      text: `<p>${proof}</p><script src="${GSE_EMBED_SRC}" data-site-key="${GSE_EMBED_KEY}" data-mode="${GSE_EMBED_MODE}" async></script>`,
+      text: `<p>${proof}</p><script src="${GSE_EMBED_SRC}" data-site-key="${GSE_EMBED_KEY}" data-mode="observe" async></script>`,
       pass: false,
     },
     {
       name: "dist/lp/index.html",
       text: `<script src="${GSE_EMBED_SRC}" async></script>`,
-      pass: true,
+      pass: false,
     },
     {
       name: "dist/lp/index.html",
       text: `<a href="${GSE_EMBED_SRC}">x</a>`,
       pass: false,
     },
+    {
+      name: "dist/index.html",
+      text: "<p>no link</p>",
+      pass: true,
+    },
   ];
   fileCases.forEach((c, i) => {
-    const hits = scanFile(c.name, c.text);
+    const hits = [...scanFile(c.name, c.text), ...bannedGseEmbed(c.name, c.text)];
     if (c.pass && hits.length) {
       errors.push(`self-test expected pass (file case ${i}): ${hits.join("; ")}`);
     }
@@ -302,7 +297,7 @@ for (const file of [...files, ...extra]) {
   const text = readFileSync(file, "utf8");
   const rel = file.startsWith(root) ? file.slice(root.length + 1) : file;
   hits.push(...scanFile(rel, text));
-  if (file.startsWith(dist)) hits.push(...missingGseEmbed(rel, text));
+  if (file.startsWith(dist)) hits.push(...bannedGseEmbed(rel, text));
 }
 
 if (hits.length) {
