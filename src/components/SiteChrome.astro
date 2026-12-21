@@ -28,19 +28,14 @@ function active(slug: string) {
   return path === p || path.startsWith(p + "/");
 }
 
-const onCampaignDoor = path === "/" || path === "/plan";
 const phoneAt = FOOTER_IDENTITY.lastIndexOf(SITE.phone);
 const footerBeforePhone = FOOTER_IDENTITY.slice(0, phoneAt);
 const siteNav = [
   { href: withBase("plan"), label: "Plan" },
   { href: withBase("about"), label: "About" },
-  { href: withBase("guides/gun-store-software"), label: "FFL Software" },
   { href: withBase(PATHS.contact), label: "Contact" },
   { href: withBase(PATHS.privacy), label: "Privacy" },
-].filter((item) => {
-  if (!onCampaignDoor) return true;
-  return !item.href.includes("/guides/");
-});
+];
 ---
 
 <div class="site-frame">

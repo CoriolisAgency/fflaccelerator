@@ -177,11 +177,9 @@ export const GROUPS: readonly FeatureGroup[] = [
         items: [
           "Google Analytics",
           "Google Search Console",
-          "GunSearchEngine.com",
           "Email & SMS",
         ],
       },
-      "GunSearchEngine.com Pro Included Free ($99/month)",
     ],
   },
   {
@@ -209,7 +207,6 @@ export const SETUP = [
       "FFL Checkout License & Configuration",
       "Payment Gateway Installation",
       "Email Capture Implementation",
-      "GunSearchEngine.com setup (free plan)",
       "DNS Configuration (Launch)",
       "Additional custom pages $125 each",
     ],
