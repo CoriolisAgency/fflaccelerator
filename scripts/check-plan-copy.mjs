@@ -52,7 +52,7 @@ const LINES = [
   "Shopping cart optimization (LiveCart)",
   "Advanced site monitoring (Uptime Robot)",
   "Cloudflare Web Rules (bot mitigation)",
-  " Included: the $79/month version, at no added cost",
+  "FFL Firewall Included: the $79/month version, at no added cost",
   "On-site email capture optimization",
   "Managed email marketing:",
   "Welcome",
@@ -138,6 +138,13 @@ function load(rel) {
 
 const pages = ["dist/index.html", "dist/plan/index.html"];
 const errors = [];
+const FIREWALL_LINE =
+  "FFL Firewall Included: the $79/month version, at no added cost";
+const FIREWALL_PAGES = [
+  "dist/index.html",
+  "dist/plan/index.html",
+  "dist/lp/index.html",
+];
 
 for (const rel of pages) {
   let html;
@@ -150,13 +157,35 @@ for (const rel of pages) {
   for (const line of LINES) {
     if (!html.includes(line)) errors.push(`${rel} missing: ${line}`);
   }
-  // Chief 1:50 PM ET: "FFL Firewall" links to fflfirewall.com; exactly one Firewall line.
-  const fw = html.match(/<a [^>]*href="https:\/\/www\.fflfirewall\.com"[^>]*>FFL Firewall<\/a> Included: the \$79\/month version, at no added cost/g) || [];
-  if (fw.length !== 1) errors.push(`${rel} expected exactly one linked FFL Firewall line, found ${fw.length}`);
-  if ((html.match(/Included: the \$79\/month version, at no added cost/g) || []).length !== 1) errors.push(`${rel} has more than one Firewall line`);
   const scanned = FORBIDDEN_EXEMPT.reduce((h, e) => h.split(e).join(""), html);
   for (const line of FORBIDDEN) {
     if (scanned.includes(line)) errors.push(`${rel} still has dropped line: ${line}`);
+  }
+}
+
+// FX-04 follow-up (Paul 2026-12-21 7:16 AM ET ad-eligibility; GooG via Chief
+// ask-7rdspx): "FFL Firewall" stays plain text on /, /plan/, and /lp/.
+// Keep the $79/month value line. No outbound href to fflfirewall.com.
+for (const rel of FIREWALL_PAGES) {
+  let html;
+  try {
+    html = load(rel);
+  } catch {
+    errors.push(`missing ${rel}`);
+    continue;
+  }
+  const fw = html.split(FIREWALL_LINE).length - 1;
+  if (fw !== 1) {
+    errors.push(`${rel} expected exactly one plain-text FFL Firewall line, found ${fw}`);
+  }
+  if (/<a\b[^>]*>\s*FFL Firewall\s*<\/a>/i.test(html)) {
+    errors.push(`${rel} still links the FFL Firewall name`);
+  }
+  if (/href="[^"]*fflfirewall\.com[^"]*"/i.test(html)) {
+    errors.push(`${rel} still has an outbound href to fflfirewall.com`);
+  }
+  if ((html.match(/Included: the \$79\/month version, at no added cost/g) || []).length !== 1) {
+    errors.push(`${rel} has more than one Firewall line`);
   }
 }
 
@@ -207,6 +236,9 @@ for (const id of SECTION_IDS) {
 }
 if (!plan.includes("On-site search reports setup")) {
   errors.push("dist/plan/index.html missing: On-site search reports setup");
+}
+if (/selling from home/i.test(plan) || /ffl-software-home-based-business/i.test(plan)) {
+  errors.push("dist/plan/index.html still has the selling-from-home link or line");
 }
 
 const inventory = plan.split('id="inventory-dropshipping"')[1]?.split("<section")[0] ?? "";
