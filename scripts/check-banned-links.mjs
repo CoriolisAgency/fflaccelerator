@@ -47,6 +47,13 @@ const ALLOWED = [];
 const GSE_EMBED_SRC = "https://www.gunsearchengine.com/embed.js";
 const GSE_EMBED_KEY = "pk_live_87fae3f0e1b11b555706fd4216fe44fa";
 
+/** FX-04 follow-up: no outbound fflfirewall.com href on the ad doors. */
+const FIREWALL_DOOR_FILES = new Set([
+  "index.html",
+  "plan/index.html",
+  "lp/index.html",
+]);
+
 function isRedirectStub(content) {
   const title = /<title>([\s\S]*?)<\/title>/i.exec(content)?.[1] ?? "";
   return title.trim().startsWith("Redirecting");
@@ -61,6 +68,18 @@ function bannedGseEmbed(name, content) {
   }
   if (content.includes(GSE_EMBED_KEY)) {
     hits.push(`${name}: GSE embed site key is banned`);
+  }
+  return hits;
+}
+
+function bannedFirewallHref(name, content) {
+  const rel = distName(name);
+  if (!FIREWALL_DOOR_FILES.has(rel)) return [];
+  const hits = [];
+  for (const value of attrValues(content)) {
+    if (hostRe("fflfirewall.com").test(value)) {
+      hits.push(`${name}: fflfirewall.com in href/src/action (${value.slice(0, 120)})`);
+    }
   }
   return hits;
 }
@@ -180,6 +199,7 @@ function selfTest() {
     "GunBroker.com, AmmoSeek.com, Gun.Deals",
     '<a href="/plan/#inventory-dropshipping">Catalogs</a>',
     "analytics (Google Analytics, Google Search Console, and email/SMS).",
+    "FFL Firewall Included: the $79/month version, at no added cost",
   ];
   const errors = [];
   mustFail.forEach((sample, i) => {
@@ -225,9 +245,38 @@ function selfTest() {
       text: "<p>no link</p>",
       pass: true,
     },
+    {
+      name: "dist/index.html",
+      text: '<a href="https://www.fflfirewall.com">FFL Firewall</a>',
+      pass: false,
+    },
+    {
+      name: "dist/plan/index.html",
+      text: '<a href="https://fflfirewall.com">FFL Firewall</a>',
+      pass: false,
+    },
+    {
+      name: "dist/lp/index.html",
+      text: '<a href="https://www.fflfirewall.com">FFL Firewall</a>',
+      pass: false,
+    },
+    {
+      name: "dist/index.html",
+      text: "<p>FFL Firewall Included: the $79/month version, at no added cost</p>",
+      pass: true,
+    },
+    {
+      name: "dist/about/index.html",
+      text: '<a href="https://www.fflfirewall.com">FFL Firewall</a>',
+      pass: true,
+    },
   ];
   fileCases.forEach((c, i) => {
-    const hits = [...scanFile(c.name, c.text), ...bannedGseEmbed(c.name, c.text)];
+    const hits = [
+      ...scanFile(c.name, c.text),
+      ...bannedGseEmbed(c.name, c.text),
+      ...bannedFirewallHref(c.name, c.text),
+    ];
     if (c.pass && hits.length) {
       errors.push(`self-test expected pass (file case ${i}): ${hits.join("; ")}`);
     }
@@ -294,7 +343,10 @@ for (const file of [...files, ...extra]) {
   const text = readFileSync(file, "utf8");
   const rel = file.startsWith(root) ? file.slice(root.length + 1) : file;
   hits.push(...scanFile(rel, text));
-  if (file.startsWith(dist)) hits.push(...bannedGseEmbed(rel, text));
+  if (file.startsWith(dist)) {
+    hits.push(...bannedGseEmbed(rel, text));
+    hits.push(...bannedFirewallHref(rel, text));
+  }
 }
 
 if (hits.length) {
