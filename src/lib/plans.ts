@@ -177,9 +177,11 @@ export const GROUPS: readonly FeatureGroup[] = [
         items: [
           "Google Analytics",
           "Google Search Console",
+          "On-site search reports",
           "Email & SMS",
         ],
       },
+      "On-site search reports Pro included at no added cost ($99/month value)",
     ],
   },
   {
@@ -207,6 +209,7 @@ export const SETUP = [
       "FFL Checkout License & Configuration",
       "Payment Gateway Installation",
       "Email Capture Implementation",
+      "On-site search reports setup",
       "DNS Configuration (Launch)",
       "Additional custom pages $125 each",
     ],

@@ -65,7 +65,9 @@ const LINES = [
   "Analytics monitoring across:",
   "Google Analytics",
   "Google Search Console",
+  "On-site search reports",
   "Email & SMS",
+  "On-site search reports Pro included at no added cost ($99/month value)",
   "Premium hosting, backed by WP Engine's 99.95% uptime SLA",
 ];
 
@@ -104,9 +106,9 @@ const FORBIDDEN = [
 // SEO-U23 part 4: uptime is credited only to WP Engine's 99.95% uptime SLA.
 // These are checked on llms.txt and /lp/ too (whitespace-normalized,
 // case-insensitive), since the FORBIDDEN loop below only reads / and /plan/.
-// Paul's ruling (1:46 PM ET via Chief): these exact list items may carry the
-// FORBIDDEN product and vendor names. Only these four rendered items are
-// removed before the FORBIDDEN scan, so any other use of the names still fails.
+// Paul's ruling (1:46 PM ET via Chief): this exact list item may carry the
+// FORBIDDEN product and vendor name. Only this rendered item is
+// removed before the FORBIDDEN scan, so any other use of the name still fails.
 const FORBIDDEN_EXEMPT = [
   "<li>Rapid Gun Systems</li>",
 ];
@@ -202,6 +204,9 @@ for (const id of SECTION_IDS) {
   if (!plan.includes(`id="${id}"`)) {
     errors.push(`dist/plan/index.html missing section id="${id}"`);
   }
+}
+if (!plan.includes("On-site search reports setup")) {
+  errors.push("dist/plan/index.html missing: On-site search reports setup");
 }
 
 const inventory = plan.split('id="inventory-dropshipping"')[1]?.split("<section")[0] ?? "";
