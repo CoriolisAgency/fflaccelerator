@@ -43,7 +43,7 @@ const MARKET_HOSTS = [
  */
 const ALLOWED = [];
 
-/** GSE observe embed is banned. Product copy may still name GunSearchEngine.com. */
+/** GSE observe embed is banned. FX-04: public copy no longer names GunSearchEngine.com. */
 const GSE_EMBED_SRC = "https://www.gunsearchengine.com/embed.js";
 const GSE_EMBED_KEY = "pk_live_87fae3f0e1b11b555706fd4216fe44fa";
 
@@ -103,11 +103,7 @@ export function scanText(name, content) {
     let match;
     while ((match = re.exec(content))) {
       const inUrl = isUrlContext(content, match.index);
-      if (host === APEX[0] || host === APEX[2]) {
-        hits.push(`${name}: ${host}${inUrl ? " in a URL" : ""}`);
-        continue;
-      }
-      if (inUrl) hits.push(`${name}: ${host} in a URL`);
+      hits.push(`${name}: ${host}${inUrl ? " in a URL" : ""}`);
     }
   }
   for (const value of attrValues(content)) {
@@ -172,17 +168,18 @@ function selfTest() {
     `support@${agency}`,
     `<a href="https://${gsa}">x</a>`,
     `https://www.${gse}/betsy-live`,
+    "GunSearchEngine.com Pro is included.",
+    "analytics (Google Analytics, Google Search Console, GunSearchEngine.com, and email/SMS).",
     `/x https://www.${agency}/ecommerce 301`,
     `<script src="${GSE_EMBED_SRC}" data-site-key="${GSE_EMBED_KEY}" data-mode="observe" async></script>`,
   ];
   const mustPass = [
-    "GunSearchEngine.com Pro is included.",
-    "analytics (Google Analytics, Google Search Console, GunSearchEngine.com, and email/SMS).",
     "Coriolis, LLC. Greenville, SC.",
     '<a href="/contact/">Start FFL Accelerator</a>',
     "(279) 258-6771",
     "GunBroker.com, AmmoSeek.com, Gun.Deals",
     '<a href="/plan/#inventory-dropshipping">Catalogs</a>',
+    "analytics (Google Analytics, Google Search Console, and email/SMS).",
   ];
   const errors = [];
   mustFail.forEach((sample, i) => {

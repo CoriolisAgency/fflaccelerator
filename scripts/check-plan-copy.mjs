@@ -65,9 +65,9 @@ const LINES = [
   "Analytics monitoring across:",
   "Google Analytics",
   "Google Search Console",
-  "GunSearchEngine.com",
+  "On-site search reports",
   "Email & SMS",
-  "GunSearchEngine.com Pro Included Free ($99/month)",
+  "On-site search reports Pro included at no added cost ($99/month value)",
   "Premium hosting, backed by WP Engine's 99.95% uptime SLA",
 ];
 
@@ -106,14 +106,11 @@ const FORBIDDEN = [
 // SEO-U23 part 4: uptime is credited only to WP Engine's 99.95% uptime SLA.
 // These are checked on llms.txt and /lp/ too (whitespace-normalized,
 // case-insensitive), since the FORBIDDEN loop below only reads / and /plan/.
-// Paul's ruling (1:46 PM ET via Chief): these exact list items may carry the
-// FORBIDDEN product and vendor names. Only these four rendered items are
-// removed before the FORBIDDEN scan, so any other use of the names still fails.
+// Paul's ruling (1:46 PM ET via Chief): this exact list item may carry the
+// FORBIDDEN product and vendor name. Only this rendered item is
+// removed before the FORBIDDEN scan, so any other use of the name still fails.
 const FORBIDDEN_EXEMPT = [
   "<li>Rapid Gun Systems</li>",
-  "<li>GunSearchEngine.com</li>",
-  "<li>GunSearchEngine.com Pro Included Free ($99/month)</li>",
-  "<li>GunSearchEngine.com setup (free plan)</li>",
 ];
 
 const UPTIME_FORBIDDEN = [
@@ -208,6 +205,9 @@ for (const id of SECTION_IDS) {
     errors.push(`dist/plan/index.html missing section id="${id}"`);
   }
 }
+if (!plan.includes("On-site search reports setup")) {
+  errors.push("dist/plan/index.html missing: On-site search reports setup");
+}
 
 const inventory = plan.split('id="inventory-dropshipping"')[1]?.split("<section")[0] ?? "";
 if (!inventory.includes("21 distributor catalogs")) {
@@ -217,21 +217,25 @@ if (/<ul[\s\S]*21 distributor catalogs[\s\S]*<ul/i.test(inventory)) {
   errors.push("21 distributor catalogs has a nested sub-list");
 }
 
-// Campaign doors: no /trends/ links. /plan/ has no /guides/ links. / has
-// exactly one, the SEO-U23 (c) POS-card line to the slash-form guide URL.
-const GUIDE_HREF = 'href="/guides/gun-store-software/"';
-const doorPages = ["dist/index.html", "dist/plan/index.html"];
+// Campaign doors and /contact/: no /trends/ links and no /guides/ links.
+const doorPages = [
+  "dist/index.html",
+  "dist/plan/index.html",
+  "dist/contact/index.html",
+];
 for (const rel of doorPages) {
   const raw = readFileSync(resolve(root, rel), "utf8");
   if (/href="[^"]*\/trends\//.test(raw)) {
     errors.push(`${rel} links to /trends/`);
   }
   const guides = raw.match(/href="[^"]*\/guides\/[^"]*"/g) || [];
-  const allowed = rel === "dist/index.html" ? [GUIDE_HREF] : [];
-  if (guides.length !== allowed.length || guides.some((h, i) => h !== allowed[i])) {
+  if (guides.length !== 0) {
     errors.push(
-      `${rel} guide links: expected ${JSON.stringify(allowed)}, found ${JSON.stringify(guides)}`,
+      `${rel} guide links: expected [], found ${JSON.stringify(guides)}`,
     );
+  }
+  if (/GunSearchEngine/i.test(raw)) {
+    errors.push(`${rel} still names GunSearchEngine`);
   }
 }
 
