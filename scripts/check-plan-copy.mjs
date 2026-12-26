@@ -50,7 +50,7 @@ const LINES = [
   "24×7 uptime monitoring",
   "Page speed optimization (EverCache)",
   "Shopping cart optimization (LiveCart)",
-  "Advanced site monitoring (Uptime Robot)",
+  "Advanced site monitoring",
   "Cloudflare Web Rules (bot mitigation)",
   "FFL Firewall Included: the $79/month version, at no added cost",
   "On-site email capture optimization",
