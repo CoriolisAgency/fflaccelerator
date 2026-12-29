@@ -14,7 +14,7 @@ export const FAQ_HOME: FaqItem[] = [
   },
   {
     q: "Can I sell distributor catalog items I do not stock?",
-    a: "Yes. You can sell distributor catalog items you do not stock. FFL Cockpit streams 21 distributor catalogs, and compliance is handled at checkout. You can still sell what you already have on the shelf. This is not legal advice. We do not run your 4473, NICS, or records.",
+    a: "Yes. You can sell distributor catalog items you do not stock. FFL Cockpit streams 21 distributor catalogs, and FFL Checkout sends each transfer order to the receiving dealer the buyer picks. You can still sell what you already have on the shelf. This is not legal advice. We do not run your 4473, NICS, or records.",
   },
   {
     q: "I already have a register. Do I throw it out?",
@@ -41,7 +41,7 @@ export const FAQ_PLAN: FaqItem[] = [
   },
   {
     q: "Can I sell distributor catalog items I do not stock?",
-    a: "Yes. You can sell distributor catalog items you do not stock. FFL Cockpit streams 21 distributor catalogs, and compliance is handled at checkout. You can still sell what you already have on the shelf. This is not legal advice. We do not run your 4473, NICS, or records.",
+    a: "Yes. You can sell distributor catalog items you do not stock. FFL Cockpit streams 21 distributor catalogs, and FFL Checkout sends each transfer order to the receiving dealer the buyer picks. You can still sell what you already have on the shelf. This is not legal advice. We do not run your 4473, NICS, or records.",
   },
   {
     q: "I want a smaller offer.",

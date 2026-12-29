@@ -175,7 +175,6 @@ export const GROUPS: readonly FeatureGroup[] = [
           "Email & SMS",
         ],
       },
-      "On-site search reports Pro included at no added cost ($99/month value)",
     ],
   },
   {
@@ -199,8 +198,8 @@ export const SETUP = [
       "Design Review and Revisions",
       "Advanced Search, Sort, and Filtering",
       "Pricing, Taxes, and Shipping Setup",
-      "FFL Cockpit License & Configuration",
-      "FFL Checkout License & Configuration",
+      "FFL Cockpit configuration on Militia and higher plans",
+      "FFL Checkout configuration on Militia and higher plans",
       "Payment Gateway Installation",
       "Email Capture Implementation",
       "On-site search reports setup",

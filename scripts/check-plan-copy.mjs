@@ -67,7 +67,6 @@ const LINES = [
   "Google Search Console",
   "On-site search reports",
   "Email & SMS",
-  "On-site search reports Pro included at no added cost ($99/month value)",
   "Premium hosting, backed by WP Engine's 99.95% uptime SLA",
 ];
 
