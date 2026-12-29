@@ -233,6 +233,9 @@ for (const id of SECTION_IDS) {
     errors.push(`dist/plan/index.html missing section id="${id}"`);
   }
 }
+if (!plan.includes("On-site search reports setup")) {
+  errors.push("dist/plan/index.html missing: On-site search reports setup");
+}
 if (/selling from home/i.test(plan) || /ffl-software-home-based-business/i.test(plan)) {
   errors.push("dist/plan/index.html still has the selling-from-home link or line");
 }
