@@ -18,7 +18,7 @@
     "@astrojs/sitemap": "^3.7.3",
     "@coriolis/lead-form": "github:CoriolisAgency/lead-form#e0dad29768917e3ccf938489b9327873f1231ca1",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.0",
+    "astro": "^7.5.4",
     "tailwindcss": "^4.3.3"
   }
 }
