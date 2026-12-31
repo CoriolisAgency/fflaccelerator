@@ -52,7 +52,7 @@ const LINES = [
   "Shopping cart optimization (LiveCart)",
   "Advanced site monitoring",
   "Cloudflare Web Rules (bot mitigation)",
-  "FFL Firewall Included: the $79/month version, at no added cost",
+  "FFL Firewall Pro Included Free",
   "On-site email capture optimization",
   "Managed email marketing:",
   "Welcome",
@@ -138,7 +138,7 @@ function load(rel) {
 const pages = ["dist/index.html", "dist/plan/index.html"];
 const errors = [];
 const FIREWALL_LINE =
-  "FFL Firewall Included: the $79/month version, at no added cost";
+  "FFL Firewall Pro Included Free";
 const FIREWALL_PAGES = [
   "dist/index.html",
   "dist/plan/index.html",
@@ -164,7 +164,7 @@ for (const rel of pages) {
 
 // FX-04 follow-up (Paul 2026-12-21 7:16 AM ET ad-eligibility; GooG via Chief
 // ask-7rdspx): "FFL Firewall" stays plain text on /, /plan/, and /lp/.
-// Keep the $79/month value line. No outbound href to fflfirewall.com.
+// Keep the FFL Firewall Pro Included Free line. No outbound href to fflfirewall.com.
 for (const rel of FIREWALL_PAGES) {
   let html;
   try {
@@ -183,7 +183,7 @@ for (const rel of FIREWALL_PAGES) {
   if (/href="[^"]*fflfirewall\.com[^"]*"/i.test(html)) {
     errors.push(`${rel} still has an outbound href to fflfirewall.com`);
   }
-  if ((html.match(/Included: the \$79\/month version, at no added cost/g) || []).length !== 1) {
+  if ((html.match(/FFL Firewall Pro Included Free/g) || []).length !== 1) {
     errors.push(`${rel} has more than one Firewall line`);
   }
 }
