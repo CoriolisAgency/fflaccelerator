@@ -140,7 +140,7 @@ export const GROUPS: readonly FeatureGroup[] = [
       "Shopping cart optimization (LiveCart)",
       "Advanced site monitoring",
       "Cloudflare Web Rules (bot mitigation)",
-      "FFL Firewall Included: the $79/month version, at no added cost",
+      "FFL Firewall Pro Included Free",
     ],
   },
   {
